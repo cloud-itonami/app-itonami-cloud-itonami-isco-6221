@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6221
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.aquacultureisco6221.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6221")
+  (:iri-base "https://itonami.cloud/ns/aquaculture-isco-6221#")
+
+  (class :aquaculture-isco-6221/AquacultureAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-isco-6221/DomainGovernedArtifact])
+    (:primary-key :aquaculture-isco-6221/advisorId)
+    (:required [:aquaculture-isco-6221/advisorId :aquaculture-isco-6221/proposedFeedDoseGrams :aquaculture-isco-6221/proposedChemicalTreatment :aquaculture-isco-6221/advisoryTimestamp :aquaculture-isco-6221/sensorConfidence])
+    (:invariant "proposedFeedDoseGrams / registeredFishCount <= perFishFeedCeilingGrams")
+    (:meaning "Hard arithmetic invariant"))
+
+  (class :aquaculture-isco-6221/AquacultureGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-isco-6221/DomainGovernedArtifact])
+    (:primary-key :aquaculture-isco-6221/governorId)
+    (:required [:aquaculture-isco-6221/governorId :aquaculture-isco-6221/currentDecision :aquaculture-isco-6221/lastInvariantCheck :aquaculture-isco-6221/escalationRequired :aquaculture-isco-6221/governanceTimestamp])
+    (:invariant "currentDissolvedOxygenMgL >= dissolvedOxygenFloorMgL")
+    (:meaning "Hard water chemistry invariant"))
+
+  (class :aquaculture-isco-6221/PondTank
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-isco-6221/DomainGovernedArtifact])
+    (:primary-key :aquaculture-isco-6221/pondTankId)
+    (:required [:aquaculture-isco-6221/pondTankId :aquaculture-isco-6221/registeredFishCount :aquaculture-isco-6221/perFishFeedCeilingGrams :aquaculture-isco-6221/dissolvedOxygenFloorMgL :aquaculture-isco-6221/currentDissolvedOxygenMgL :aquaculture-isco-6221/lastTelemetryUpdate :aquaculture-isco-6221/advisorId])
+    (:invariant "Chemical treatments and deep-water operations always require human approval; the governor never dispatches hardware directly.")
+    (:meaning "Governance gate policy"))
+
+  (class :aquaculture-isco-6221/FeedDoseProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-isco-6221/DomainGovernedArtifact])
+    (:primary-key :aquaculture-isco-6221/proposalId)
+    (:required [:aquaculture-isco-6221/proposalId :aquaculture-isco-6221/totalDoseGrams :aquaculture-isco-6221/feedType :aquaculture-isco-6221/proposalTimestamp :aquaculture-isco-6221/invariantCheckPassed :aquaculture-isco-6221/advisorId :aquaculture-isco-6221/governorId])
+    (:invariant "States transition as: intake -> advise -> govern -> decide -> commit/hold, with human-approval interrupt on escalation.")
+    (:meaning "State machine orchestration"))
+
+  (class :aquaculture-isco-6221/ChemicalTreatmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-isco-6221/DomainGovernedArtifact])
+    (:primary-key :aquaculture-isco-6221/treatmentId)
+    (:required [:aquaculture-isco-6221/treatmentId :aquaculture-isco-6221/chemicalName :aquaculture-isco-6221/applicationRateMgL :aquaculture-isco-6221/treatmentTimestamp :aquaculture-isco-6221/humanApproved :aquaculture-isco-6221/governorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of a proposed or approved chemical treatment that always requires human escalation."))
+
+  (class :aquaculture-isco-6221/RoboticsDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:aquaculture-isco-6221/DomainGovernedArtifact])
+    (:primary-key :aquaculture-isco-6221/dispatchId)
+    (:required [:aquaculture-isco-6221/dispatchId :aquaculture-isco-6221/commandType :aquaculture-isco-6221/targetPondTankId :aquaculture-isco-6221/dispatchTimestamp :aquaculture-isco-6221/executionStatus :aquaculture-isco-6221/governorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A hardware dispatch command gated by the governor; the governor never dispatches hardware directly."))
+
+  (relation :aquaculture-isco-6221/advisoryProposal
+    (:from :aquaculture-isco-6221/AquacultureAdvisor)
+    (:to :aquaculture-isco-6221/FeedDoseProposal)
+    (:foreign-key :aquaculture-isco-6221/advisorId))
+
+  (relation :aquaculture-isco-6221/governorDecision
+    (:from :aquaculture-isco-6221/AquacultureGovernor)
+    (:to :aquaculture-isco-6221/FeedDoseProposal)
+    (:foreign-key :aquaculture-isco-6221/governorId))
+
+  (relation :aquaculture-isco-6221/pondTankMonitored
+    (:from :aquaculture-isco-6221/AquacultureAdvisor)
+    (:to :aquaculture-isco-6221/PondTank)
+    (:foreign-key :aquaculture-isco-6221/advisorId))
+
+  (relation :aquaculture-isco-6221/treatmentEscalation
+    (:from :aquaculture-isco-6221/AquacultureGovernor)
+    (:to :aquaculture-isco-6221/ChemicalTreatmentRecord)
+    (:foreign-key :aquaculture-isco-6221/governorId))
+
+  (relation :aquaculture-isco-6221/dispatchGated
+    (:from :aquaculture-isco-6221/AquacultureGovernor)
+    (:to :aquaculture-isco-6221/RoboticsDispatch)
+    (:foreign-key :aquaculture-isco-6221/governorId))
+
+  (action :aquaculture-isco-6221/propose-feed-dose
+    (:target :aquaculture-isco-6221/FeedDoseProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new feed dose proposal from sensor telemetry and fish inventory data."))
+
+  (action :aquaculture-isco-6221/evaluate-feed-invariants
+    (:target :aquaculture-isco-6221/FeedDoseProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Check the proposed feed dose against the per-fish feed ceiling and dissolved-oxygen floor invariants."))
+
+  (action :aquaculture-isco-6221/escalate-chemical-treatment
+    (:target :aquaculture-isco-6221/ChemicalTreatmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a chemical treatment for mandatory human approval before any hardware dispatch."))
+
+  (action :aquaculture-isco-6221/approve-deep-water-operation
+    (:target :aquaculture-isco-6221/RoboticsDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record human approval for a deep-water robotics operation that always requires escalation."))
+
+  (action :aquaculture-isco-6221/record-telemetry-update
+    (:target :aquaculture-isco-6221/PondTank)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the latest dissolved oxygen measurement and sensor confidence for a pond or tank."))
+
+)
