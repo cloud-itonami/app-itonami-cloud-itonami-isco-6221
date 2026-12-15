@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-622-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco6221",
+  "ontologySha256": "52bf0802450d3609d4a38b3b1845583b3a9831a34f77642db21c0a7b94e500cc",
+  "ontologyMetadataSha256": "033fbb94652d25ff98b783fc6047ee217f1f1e3e6d10636ade5567a576c4b55d",
+  "sdkTreeSha256": "6043a346f045cfcbaa9fb0ee810ef38626c81f01f70738aa5b58a64e170a2d22",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2f4801019f9090dbf187dc6b57615238718d45e4d4b13b05737fbaa7d83c646b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "998976a47b6346c18cc81794923b2ac88e68bd9d1f332cdd6bddc17c3456f129"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "bc46dca0b201e6f94a1fef2c9285dad25b30f4db11bb24de7a415f3526378814"
+    },
+    {
+      "path": "sdk/ontology/actions/approveDeepWaterOperation.ts",
+      "sha256": "d1e479b0adc2a9aa720af70343ea6d1fcefa647643cd48bf26435982456032fe"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateChemicalTreatment.ts",
+      "sha256": "e874ab093e9897d20731c8e5e7639d71bc2b1e14012a913cdaefaeb1c67a3141"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateFeedInvariants.ts",
+      "sha256": "a44497534d950d16f31cc3edffa5112823d4d7ea3027fe516c9dbfba77d7f892"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeFeedDose.ts",
+      "sha256": "e28d979f347e7b9c1f0f3c5b710c6f095b8e73f385aaf2dec18bae2c7ba48727"
+    },
+    {
+      "path": "sdk/ontology/actions/recordTelemetryUpdate.ts",
+      "sha256": "3ae141f7286066013cd30f870e8bad5ad862f95118a2c78bbc3e8e16fca3d8b3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c1133c1c31dee7ffc10870704b85febb8ef59804b5b411607debb0a0d4937bf1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a3c3b37c9a439027a0bc9a68f58cf3696cdf40c521f00bfd78ccf40bf7a6d7a1"
+    },
+    {
+      "path": "sdk/ontology/objects/AquacultureAdvisor.ts",
+      "sha256": "624da96175008c35108be926a91409d8ca7b478f66f8bb219795f0c64692be1c"
+    },
+    {
+      "path": "sdk/ontology/objects/AquacultureGovernor.ts",
+      "sha256": "f8230dd9649353ef2b98e1c0844d73d01146a214ad34eda23859160fb6578e7c"
+    },
+    {
+      "path": "sdk/ontology/objects/ChemicalTreatmentRecord.ts",
+      "sha256": "91511a9e2f30d460fe0b6deb96c9c5717724b220b93029c3d78e33623315c345"
+    },
+    {
+      "path": "sdk/ontology/objects/FeedDoseProposal.ts",
+      "sha256": "6cd8d3d83ad52129b03af1771ccc70ba0fd7cd7acac539257bb09679258c3e38"
+    },
+    {
+      "path": "sdk/ontology/objects/PondTank.ts",
+      "sha256": "2a2ad88e771fde99a1c376808dc76a7f83f3b2f0c158388e96eabb8dca85a0bf"
+    },
+    {
+      "path": "sdk/ontology/objects/RoboticsDispatch.ts",
+      "sha256": "362b46fe79c5bd5830146083236eb25ebbb093cc5c9887a0f9076f3d1cd1d806"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
