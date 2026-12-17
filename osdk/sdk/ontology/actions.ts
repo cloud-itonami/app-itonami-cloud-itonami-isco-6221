@@ -1,5 +1,3 @@
-export { approveDeepWaterOperation } from './actions/approveDeepWaterOperation.js';
-export { escalateChemicalTreatment } from './actions/escalateChemicalTreatment.js';
-export { evaluateFeedInvariants } from './actions/evaluateFeedInvariants.js';
-export { proposeFeedDose } from './actions/proposeFeedDose.js';
-export { recordTelemetryUpdate } from './actions/recordTelemetryUpdate.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

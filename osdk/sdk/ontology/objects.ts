@@ -1,6 +1,6 @@
-export { AquacultureAdvisor } from './objects/AquacultureAdvisor.js';
-export { AquacultureGovernor } from './objects/AquacultureGovernor.js';
-export { ChemicalTreatmentRecord } from './objects/ChemicalTreatmentRecord.js';
-export { FeedDoseProposal } from './objects/FeedDoseProposal.js';
-export { PondTank } from './objects/PondTank.js';
-export { RoboticsDispatch } from './objects/RoboticsDispatch.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco6221ConceptNode } from './objects/Isco6221ConceptNode.js';
+export { Isco6221CrosswalkEdge } from './objects/Isco6221CrosswalkEdge.js';
+export { Isco6221Receipt } from './objects/Isco6221Receipt.js';
+export { Isco6221SchemeEntry } from './objects/Isco6221SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

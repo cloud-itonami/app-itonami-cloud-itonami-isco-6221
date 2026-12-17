@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AquacultureAdvisor } from './AquacultureAdvisor.js';
-import type { AquacultureGovernor } from './AquacultureGovernor.js';
+import type { Isco6221SchemeEntry } from './Isco6221SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FeedDoseProposal {
+export namespace Isco6221Receipt {
   export type PropertyKeys =
-    | 'advisorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'feedType'
     | 'governanceStatus'
-    | 'governorId'
-    | 'invariantCheckPassed'
-    | 'proposalId'
-    | 'proposalTimestamp'
-    | 'totalDoseGrams'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly advisingAdvisor: $SingleLinkAccessor<AquacultureAdvisor>;
-    readonly governingGovernor: $SingleLinkAccessor<AquacultureGovernor>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6221SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advisorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,45 +64,45 @@ export namespace FeedDoseProposal {
     /**
      *   property status: active
      *
-     *   display name: 'FeedType'
-     */
-    readonly feedType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InvariantCheckPassed'
+     *   display name: 'ReceiptId'
      */
-    readonly invariantCheckPassed: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly proposalTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalDoseGrams'
+     *   display name: 'SchemeEntryId'
      */
-    readonly totalDoseGrams: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace FeedDoseProposal {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FeedDoseProposal, FeedDoseProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6221Receipt, Isco6221Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FeedDoseProposal.Props = keyof FeedDoseProposal.Props,
-  > = $Osdk.Instance<FeedDoseProposal, OPTIONS, K>;
+    K extends keyof Isco6221Receipt.Props = keyof Isco6221Receipt.Props,
+  > = $Osdk.Instance<Isco6221Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FeedDoseProposal.Props = keyof FeedDoseProposal.Props,
+    K extends keyof Isco6221Receipt.Props = keyof Isco6221Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FeedDoseProposal extends $ObjectTypeDefinition {
+export interface Isco6221Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FeedDoseProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Isco6221Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FeedDoseProposal.ObjectSet;
-    props: FeedDoseProposal.Props;
-    linksType: FeedDoseProposal.Links;
-    strictProps: FeedDoseProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'FeedDoseProposal';
-    description: 'A proposed feed dose record that flows from the advisor through the governor for invariant checking.';
-    displayName: 'Feed Dose Proposal';
+    objectSet: Isco6221Receipt.ObjectSet;
+    props: Isco6221Receipt.Props;
+    linksType: Isco6221Receipt.Links;
+    strictProps: Isco6221Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6221Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6221.';
+    displayName: 'ISCO-6221 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface FeedDoseProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisingAdvisor: $ObjectMetadata.Link<AquacultureAdvisor, false>;
-      governingGovernor: $ObjectMetadata.Link<AquacultureGovernor, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco6221SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisorId'
+       *   display name: 'CanonicalTargetId'
        */
-      advisorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,45 +199,45 @@ export interface FeedDoseProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FeedType'
-       */
-      feedType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InvariantCheckPassed'
+       *   display name: 'ReceiptId'
        */
-      invariantCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalTimestamp'
+       *   display name: 'RootCid'
        */
-      proposalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalDoseGrams'
+       *   display name: 'SchemeEntryId'
        */
-      totalDoseGrams: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface FeedDoseProposal extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FeedDoseProposal';
+    rid: 'ri.Isco6221Receipt';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FeedDoseProposal = {
+export const Isco6221Receipt = {
   type: 'object',
-  apiName: 'FeedDoseProposal',
+  apiName: 'Isco6221Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FeedDoseProposal',
+    rid: 'ri.Isco6221Receipt',
   },
-} satisfies FeedDoseProposal & { internalDoNotUseMetadata: { rid: string } } as FeedDoseProposal;
+} satisfies Isco6221Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6221Receipt;
