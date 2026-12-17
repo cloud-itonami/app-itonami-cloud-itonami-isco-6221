@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AquacultureGovernor } from './AquacultureGovernor.js';
+import type { Isco6221ConceptNode } from './Isco6221ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ChemicalTreatmentRecord {
+export namespace Isco6221CrosswalkEdge {
   export type PropertyKeys =
-    | 'applicationRateMgL'
-    | 'chemicalName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'humanApproved'
-    | 'treatmentId'
-    | 'treatmentTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly escalatingGovernor: $SingleLinkAccessor<AquacultureGovernor>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6221ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicationRateMgL'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicationRateMgL: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChemicalName'
+     *   display name: 'ConceptNodeId'
      */
-    readonly chemicalName: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace ChemicalTreatmentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HumanApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly humanApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TreatmentId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly treatmentId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TreatmentTimestamp'
+     *   display name: 'TargetConceptCode'
      */
-    readonly treatmentTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ChemicalTreatmentRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ChemicalTreatmentRecord, ChemicalTreatmentRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6221CrosswalkEdge, Isco6221CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChemicalTreatmentRecord.Props = keyof ChemicalTreatmentRecord.Props,
-  > = $Osdk.Instance<ChemicalTreatmentRecord, OPTIONS, K>;
+    K extends keyof Isco6221CrosswalkEdge.Props = keyof Isco6221CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6221CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChemicalTreatmentRecord.Props = keyof ChemicalTreatmentRecord.Props,
+    K extends keyof Isco6221CrosswalkEdge.Props = keyof Isco6221CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ChemicalTreatmentRecord extends $ObjectTypeDefinition {
+export interface Isco6221CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ChemicalTreatmentRecord';
-  primaryKeyApiName: 'treatmentId';
+  apiName: 'Isco6221CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ChemicalTreatmentRecord.ObjectSet;
-    props: ChemicalTreatmentRecord.Props;
-    linksType: ChemicalTreatmentRecord.Links;
-    strictProps: ChemicalTreatmentRecord.StrictProps;
-    requiredProps: 'treatmentId';
-    apiName: 'ChemicalTreatmentRecord';
-    description: 'A record of a proposed or approved chemical treatment that always requires human escalation.';
-    displayName: 'Chemical Treatment Record';
+    objectSet: Isco6221CrosswalkEdge.ObjectSet;
+    props: Isco6221CrosswalkEdge.Props;
+    linksType: Isco6221CrosswalkEdge.Links;
+    strictProps: Isco6221CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6221CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6221 concepts to external registries.';
+    displayName: 'ISCO-6221 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,42 @@ export interface ChemicalTreatmentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      escalatingGovernor: $ObjectMetadata.Link<AquacultureGovernor, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco6221ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'treatmentId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicationRateMgL'
+       *   display name: 'CanonicalTargetId'
        */
-      applicationRateMgL: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChemicalName'
+       *   display name: 'ConceptNodeId'
        */
-      chemicalName: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface ChemicalTreatmentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HumanApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      humanApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TreatmentId'
+       *   display name: 'RepositoryAnchorId'
        */
-      treatmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TreatmentTimestamp'
+       *   display name: 'TargetConceptCode'
        */
-      treatmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ChemicalTreatmentRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ChemicalTreatmentRecord';
+    rid: 'ri.Isco6221CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'treatmentId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ChemicalTreatmentRecord = {
+export const Isco6221CrosswalkEdge = {
   type: 'object',
-  apiName: 'ChemicalTreatmentRecord',
+  apiName: 'Isco6221CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'treatmentId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ChemicalTreatmentRecord',
+    rid: 'ri.Isco6221CrosswalkEdge',
   },
-} satisfies ChemicalTreatmentRecord & { internalDoNotUseMetadata: { rid: string } } as ChemicalTreatmentRecord;
+} satisfies Isco6221CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6221CrosswalkEdge;
